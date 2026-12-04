@@ -74,6 +74,20 @@ ENABLE_CORRECTION="true"
 plugins=(git colored-man-pages)
 [[ "$(uname)" == "Darwin" ]] && plugins+=(brew macos)
 
+# WSL: Docker Desktop's _docker completion is a symlink into /mnt/wsl that dangles while
+# Docker Desktop is stopped, and compinit then warns on every load. While it dangles, swap
+# the vendor dir in fpath for a mirror holding only the completions that resolve.
+_vc=/usr/share/zsh/vendor-completions
+_dl=(${_vc}/*(N-@))
+if (( $#_dl )); then
+  _vcm=${XDG_CACHE_HOME:-$HOME/.cache}/zsh-vendor-completions
+  rm -rf $_vcm && mkdir -p $_vcm
+  for _f in ${_vc}/*(N-.); do ln -s $_f $_vcm/; done
+  fpath=(${fpath/#%$_vc/$_vcm})
+  unset _f _vcm
+fi
+unset _vc _dl
+
 source $ZSH/oh-my-zsh.sh
 
 # User configuration
