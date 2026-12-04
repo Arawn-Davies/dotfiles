@@ -128,6 +128,9 @@ alias dcr="docker compose run --rm"
 alias dce="docker compose exec"
 alias dcw="docker compose watch"
 
+# Claude Code
+alias cr="claude --resume"
+
 # DO NOT use ctrl+c or it will exit the container, instead use ctrl+q+p
 function docker-attach() {
   docker attach $(docker compose ps -q $1)
@@ -168,3 +171,12 @@ source ~/fleet.sh
 # Machine-local config & secrets (untracked): tool paths, shell completions,
 # API tokens, master keys. See ~/.zshrc.local
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
+export PATH="$HOME/.dotnet:$PATH"
+export PATH="$HOME/sshortcuts:$PATH"
+
+_reset_term_modes() {
+  # mouse tracking, focus events, kitty keyboard protocol
+  printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l\e[?1015l\e[?1004l\e[<u'
+}
+autoload -Uz add-zsh-hook
+add-zsh-hook precmd _reset_term_modes
