@@ -1,0 +1,19 @@
+# Codex footer (status line), the closest built-in match to claude/statusline-command.sh.
+#
+# Not linked by dotbot: ~/.codex/config.toml also holds MCP server env, plugin
+# and project settings (and is mode 0600), so it stays a local file. To use this,
+# put the `status_line` key under the existing [tui] table in ~/.codex/config.toml
+# (or pick the same items in Codex's /statusline picker). Verified against
+# codex-cli 0.174.0.
+#
+# Not reproducible with Codex's built-in items: the second row, the worktree
+# badge, the 60%/85% colour thresholds, quota reset times (Codex shows percent
+# left, not used), thinking on/off, output style, vim mode, and agent name.
+
+[tui]
+status_line = [
+  "model", "current-dir", "git-branch", "codex-version", "thread-name",
+  "context-used", "context-remaining", "context-window-size",
+  "total-input-tokens", "total-output-tokens",
+  "five-hour-limit", "weekly-limit", "reasoning",
+]
