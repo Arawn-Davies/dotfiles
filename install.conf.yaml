@@ -15,9 +15,6 @@
     ~/.zshrc:
       path: zshrc
       force: true
-    ~/worktrees.sh:
-      path: worktrees.sh
-      force: true
     ~/fleet.sh:
       path: fleet.sh
       force: true
