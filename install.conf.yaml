@@ -15,6 +15,9 @@
     ~/.zshrc:
       path: zshrc
       force: true
+    ~/.zshenv:
+      path: zshenv
+      force: true
     ~/fleet.sh:
       path: fleet.sh
       force: true
